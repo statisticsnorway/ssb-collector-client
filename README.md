@@ -26,11 +26,17 @@
 
 ## Features
 
-- TODO
+- Start new data collector tasks with custom specifications
+- List all running collector tasks
+- Stop running collector tasks by ID
+- Built-in authentication using Dapla Auth Client
+- Simple function-based API for easy integration
 
 ## Requirements
 
-- TODO
+- Python 3.10 or higher
+- Access to a Data Collector service
+- Dapla authentication credentials
 
 ## Installation
 
@@ -41,6 +47,71 @@ pip install ssb-collector-client
 ```
 
 ## Usage
+
+The SSB Collector Client provides three main functions for interacting with a Data Collector service:
+
+### Starting a Collector Task
+
+```python
+from ssb_collector_client import start
+
+# Define your collector specification
+specification = {
+    "type": "your-collector-type",
+    # ... other specification parameters
+}
+
+# Start the task
+response = start(
+    collector_url="https://your-collector-service.no/tasks",
+    specification=specification
+)
+```
+
+### Listing Running Tasks
+
+```python
+from ssb_collector_client import running_tasks
+
+# Get all running tasks
+response = running_tasks(
+    collector_url="https://your-collector-service.no/tasks"
+)
+
+# The response contains information about all running tasks
+print(response.json())
+```
+
+### Stopping a Task
+
+```python
+from ssb_collector_client import stop
+
+# Stop a specific task by ID
+response = stop(
+    collector_url="https://your-collector-service.no/tasks",
+    task_id=1234
+)
+```
+
+### Complete Example
+
+```python
+from ssb_collector_client import start, running_tasks, stop
+
+collector_url = "https://your-collector-service.no/tasks"
+
+# Start a new task
+specification = {"type": "example-type"}
+start_response = start(collector_url, specification)
+
+# Check running tasks
+tasks = running_tasks(collector_url)
+print(f"Running tasks: {tasks.json()}")
+
+# Stop a task if needed
+stop_response = stop(collector_url, task_id=1234)
+```
 
 Please see the [Reference Guide] for details.
 
