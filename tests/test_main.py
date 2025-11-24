@@ -3,7 +3,7 @@
 import pytest
 from click.testing import CliRunner
 
-from ssb-collector-client import __main__
+from ssb_collector_client import __main__
 
 
 @pytest.fixture

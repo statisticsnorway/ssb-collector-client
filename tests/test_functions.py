@@ -1,4 +1,4 @@
-from ssb-collector-client.functions import example_function
+from ssb_collector_client.functions import example_function
 
 
 def test_example_function() -> None:

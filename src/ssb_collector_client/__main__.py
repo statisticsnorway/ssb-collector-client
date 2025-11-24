@@ -10,4 +10,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main(prog_name="ssb-collector-client")  # pragma: no cover
+    main(prog_name="ssb_collector_client")  # pragma: no cover

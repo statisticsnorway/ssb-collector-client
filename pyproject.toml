@@ -18,12 +18,12 @@ documentation = "https://statisticsnorway.github.io/ssb-collector-client"
 Changelog = "https://github.com/statisticsnorway/ssb-collector-client/releases"
 
 [project.scripts]
-ssb-collector-client = "ssb-collector-client.__main__:main"
+ssb-collector-client = "ssb_collector_client.__main__:main"
 
 [tool.poetry]
 classifiers = ["Development Status :: 5 - Production/Stable"]
 requires-poetry = ">=2.0"
-packages = [{ include = "ssb-collector-client", from = "src" }]
+packages = [{ include = "ssb_collector_client", from = "src" }]
 
 [tool.poetry.group.dev.dependencies]
 pygments = ">=2.10.0"
