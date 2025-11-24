@@ -37,6 +37,7 @@ pre-commit = ">=2.16.0"
 pre-commit-hooks = ">=4.1.0"
 ruff = ">=0.0.284"
 pytest = ">=6.2.5"
+responses = ">=0.20.0"
 sphinx = ">=6.2.1"
 sphinx-autobuild = ">=2021.3.14"
 sphinx-autodoc-typehints = ">=1.24.0"
@@ -58,7 +59,7 @@ tests = ["tests", "*/tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["ssb-collector-client", "tests"]
+source = ["ssb_collector_client", "tests"]
 relative_files = true
 
 [tool.coverage.report]
