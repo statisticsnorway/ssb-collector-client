@@ -10,7 +10,8 @@ collector_test_url = "https://mock-collector.no/tasks"
 collector_test_url_stop = "https://mock-collector.no/tasks/1234"
 fake_token = "123456789"
 
-@mock.patch("ssb_auth_client.AuthClient")
+
+@mock.patch("ssb_collector_client.collector.AuthClient")
 @responses.activate
 def test_collector_client_start_201_response(auth_client_mock: Mock) -> None:
     auth_client_mock.fetch_personal_token.return_value = fake_token
@@ -30,7 +31,7 @@ def test_collector_client_start_201_response(auth_client_mock: Mock) -> None:
     assert len(responses.calls) == 1
 
 
-@mock.patch("ssb_auth_client.AuthClient")
+@mock.patch("ssb_collector_client.collector.AuthClient")
 @responses.activate
 def test_collector_client_running_tasks_200_response(auth_client_mock: Mock) -> None:
     auth_client_mock.fetch_personal_token.return_value = fake_token
@@ -45,7 +46,7 @@ def test_collector_client_running_tasks_200_response(auth_client_mock: Mock) -> 
     assert len(responses.calls) == 1
 
 
-@mock.patch("ssb_auth_client.AuthClient")
+@mock.patch("ssb_collector_client.collector.AuthClient")
 @responses.activate
 def test_collector_client_stop_200_response(auth_client_mock: Mock) -> None:
     auth_client_mock.fetch_personal_token.return_value = fake_token
@@ -60,7 +61,7 @@ def test_collector_client_stop_200_response(auth_client_mock: Mock) -> None:
     assert len(responses.calls) == 1
 
 
-@mock.patch("ssb_auth_client.AuthClient")
+@mock.patch("ssb_collector_client.collector.AuthClient")
 @responses.activate
 def test_collector_client_stop_400_response(auth_client_mock: Mock) -> None:
     """Test that stop handles 400 response gracefully."""

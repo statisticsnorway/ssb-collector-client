@@ -30,6 +30,7 @@
 - List all running collector tasks
 - Stop running collector tasks by ID
 - Built-in authentication using Dapla Auth Client
+- Object-oriented API with `CollectorClient` class
 - Simple function-based API for easy integration
 
 ## Requirements
@@ -48,7 +49,40 @@ pip install ssb-collector-client
 
 ## Usage
 
-The SSB Collector Client provides three main functions for interacting with a Data Collector service:
+The SSB Collector Client provides two ways to interact with a Data Collector service:
+1. **Object-oriented approach** using the `CollectorClient` class (recommended)
+2. **Function-based approach** using standalone functions
+
+### Using CollectorClient (Recommended)
+
+The `CollectorClient` class provides a convenient object-oriented interface:
+
+```python
+from ssb_collector_client import CollectorClient
+
+# Initialize the client with your collector service URL
+client = CollectorClient("https://your-collector-service.no/tasks")
+
+# Define your collector specification
+specification = {
+    "type": "your-collector-type",
+    # ... other specification parameters
+}
+
+# Start a new task
+response = client.start(specification)
+
+# Get all running tasks
+tasks = client.running_tasks()
+print(f"Running tasks: {tasks.json()}")
+
+# Stop a specific task by ID
+client.stop(task_id=1234)
+```
+
+### Using Functions
+
+Alternatively, you can use the standalone functions for interacting with a Data Collector service:
 
 ### Starting a Collector Task
 

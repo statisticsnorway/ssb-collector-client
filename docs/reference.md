@@ -15,11 +15,10 @@ delete the .rst file afterwards.
 ssb-collector-client package
 =============================================================================
 
-
-ssb-collector-client.functions module
+ssb_collector_client.collector module
 -----------------------------------------------------------------------------
 
-.. automodule:: ssb-collector-client.functions
+.. automodule:: ssb_collector_client.collector
    :members:
    :undoc-members:
    :show-inheritance:
