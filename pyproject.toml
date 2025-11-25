@@ -1,6 +1,6 @@
 [project]
 name = "ssb-collector-client"
-version = "0.0.3"
+version = "0.0.4"
 description = "SSB Collector Client"
 authors = [{ name = "Rupinder Kaur", email = "rpk@ssb.no" }]
 license = "MIT"
