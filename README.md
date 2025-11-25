@@ -31,7 +31,6 @@
 - Stop running collector tasks by ID
 - Built-in authentication using Dapla Auth Client
 - Object-oriented API with `CollectorClient` class
-- Simple function-based API for easy integration
 
 ## Requirements
 
@@ -49,13 +48,9 @@ pip install ssb-collector-client
 
 ## Usage
 
-The SSB Collector Client provides two ways to interact with a Data Collector service:
-1. **Object-oriented approach** using the `CollectorClient` class (recommended)
-2. **Function-based approach** using standalone functions
+The SSB Collector Client provides an object-oriented interface using the `CollectorClient` class:
 
-### Using CollectorClient (Recommended)
-
-The `CollectorClient` class provides a convenient object-oriented interface:
+### Quick Start
 
 ```python
 from ssb_collector_client import CollectorClient
@@ -80,71 +75,40 @@ print(f"Running tasks: {tasks.json()}")
 client.stop(task_id=1234)
 ```
 
-### Using Functions
+### Complete Example
 
-Alternatively, you can use the standalone functions for interacting with a Data Collector service:
-
-### Starting a Collector Task
+Here's a complete example using the `CollectorClient` class:
 
 ```python
-from ssb_collector_client import start
+from ssb_collector_client import CollectorClient
+
+# Initialize the client
+collector_url = "https://your-collector-service.no/tasks"
+client = CollectorClient(collector_url)
 
 # Define your collector specification
 specification = {
-    "type": "your-collector-type",
+    "type": "example-type",
+    "name": "my-collection-task",
     # ... other specification parameters
 }
 
-# Start the task
-response = start(
-    collector_url="https://your-collector-service.no/tasks",
-    specification=specification
-)
-```
-
-### Listing Running Tasks
-
-```python
-from ssb_collector_client import running_tasks
-
-# Get all running tasks
-response = running_tasks(
-    collector_url="https://your-collector-service.no/tasks"
-)
-
-# The response contains information about all running tasks
-print(response.json())
-```
-
-### Stopping a Task
-
-```python
-from ssb_collector_client import stop
-
-# Stop a specific task by ID
-response = stop(
-    collector_url="https://your-collector-service.no/tasks",
-    task_id=1234
-)
-```
-
-### Complete Example
-
-```python
-from ssb_collector_client import start, running_tasks, stop
-
-collector_url = "https://your-collector-service.no/tasks"
-
 # Start a new task
-specification = {"type": "example-type"}
-start_response = start(collector_url, specification)
+print("Starting collector task...")
+start_response = client.start(specification)
+print(f"Task started: {start_response.status_code}")
 
 # Check running tasks
-tasks = running_tasks(collector_url)
-print(f"Running tasks: {tasks.json()}")
+print("\nChecking running tasks...")
+tasks_response = client.running_tasks()
+tasks = tasks_response.json()
+print(f"Running tasks: {tasks}")
 
-# Stop a task if needed
-stop_response = stop(collector_url, task_id=1234)
+# Stop a specific task if needed
+if tasks:
+    task_id = 1234  # Replace with actual task ID
+    print(f"\nStopping task {task_id}...")
+    client.stop(task_id)
 ```
 
 Please see the [Reference Guide] for details.
