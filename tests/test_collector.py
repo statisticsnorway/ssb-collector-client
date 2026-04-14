@@ -1,4 +1,5 @@
 import json
+from typing import Any
 from unittest import mock
 from unittest.mock import Mock
 
@@ -121,7 +122,7 @@ def test_collector_client_skip_keycloak_token_omits_authorization_header(
 @responses.activate
 def test_module_helpers_skip_keycloak_token_omits_authorization_header(
     auth_client_mock: Mock,
-    function,
+    function: Any,
     response_method: str,
     url: str,
     args: tuple[object, ...],

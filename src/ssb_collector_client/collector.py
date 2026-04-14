@@ -73,10 +73,8 @@ class CollectorClient:
         else:
             keycloak_token = AuthClient.fetch_personal_token()
             auth_header = {"Authorization": f"Bearer {keycloak_token}"}
-            
-        collector_response = requests.get(
-            self.collector_url, headers=auth_header
-        )
+
+        collector_response = requests.get(self.collector_url, headers=auth_header)
         collector_response.raise_for_status()
         return collector_response
 
@@ -112,7 +110,9 @@ class CollectorClient:
         return collector_response
 
 
-def start(collector_url: str, specification: dict[str, Any], skip_keycloak_token: bool = False) -> Response:
+def start(
+    collector_url: str, specification: dict[str, Any], skip_keycloak_token: bool = False
+) -> Response:
     """Start a new collector task.
 
     Args:
@@ -125,12 +125,12 @@ def start(collector_url: str, specification: dict[str, Any], skip_keycloak_token
         Response: The "requests.Response" object from the API call
     """
     if skip_keycloak_token:
-            auth_header = {}
-            keycloak_token = None
+        auth_header = {}
+        keycloak_token = None
     else:
         keycloak_token = AuthClient.fetch_personal_token()
         auth_header = {"Authorization": f"Bearer {keycloak_token}"}
-        
+
     collector_response = requests.put(
         collector_url,
         headers={
@@ -164,14 +164,14 @@ def running_tasks(collector_url: str, skip_keycloak_token: bool = False) -> Resp
         keycloak_token = AuthClient.fetch_personal_token()
         auth_header = {"Authorization": f"Bearer {keycloak_token}"}
 
-    collector_response = requests.get(
-        collector_url, headers=auth_header
-    )
+    collector_response = requests.get(collector_url, headers=auth_header)
     collector_response.raise_for_status()
     return collector_response
 
 
-def stop(collector_url: str, task_id: int, skip_keycloak_token: bool = False) -> Response:
+def stop(
+    collector_url: str, task_id: int, skip_keycloak_token: bool = False
+) -> Response:
     """Stop a running collector task.
 
     Args:
